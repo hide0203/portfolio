@@ -1,0 +1,119 @@
+{
+  "profile": {
+    "name": "KUNAL SINGH",
+    "handle": "hide0203",
+    "role": "Enterprise-focused Applied AI Engineer",
+    "location": "BLR // INDIA",
+    "status": "ONLINE",
+    "bio": [
+      "I build high-utility automated systems — software that earns its place in production, not just in a notebook.",
+      "My focus sits at the intersection of custom machine learning pipelines and offline-first RAG architectures: systems designed to run without a network dependency, without a hosted API bill, and without a black box in the middle."
+    ],
+    "socials": {
+      "github": { "label": "GitHub", "href": "https://github.com/hide0203" },
+      "resume": { "label": "Resume", "href": "/resume.pdf" }
+    },
+    "terminalLines": [
+      { "prompt": "whoami", "output": "kunal_singh — enterprise-focused AI developer" },
+      { "prompt": "role.txt", "output": "building offline-first RAG systems & custom ML pipelines" },
+      { "prompt": "status --check", "output": "all systems nominal · accepting internships/jobs" }
+    ]
+  },
+
+  "navLinks": [
+    { "label": "Home", "href": "#home" },
+    { "label": "Experience", "href": "#experience" },
+    { "label": "Projects", "href": "#projects" },
+    { "label": "Stack", "href": "#stack" },
+    { "label": "Education", "href": "#education" }
+  ],
+
+  "experience": [
+    {
+      "company": "ZeroneSys",
+      "role": "Python Developer Intern",
+      "location": "Surat, India",
+      "period": "May 2025 — Jul 2025",
+      "points": [
+        "Built real-time, modular Python applications designed around clear separation of concerns rather than monolithic scripts.",
+        "Wrote scalable machine learning code paths intended to survive contact with production data, not just a demo dataset.",
+        "Worked directly within a live engineering codebase, translating loosely-specified requirements into shipped, maintainable modules."
+      ]
+    }
+  ],
+
+  "projects": [
+    {
+      "index": "01",
+      "title": "ArchRAG",
+      "subtitle": "Local AI Knowledge Base",
+      "date": "Apr 2026",
+      "status": "OFFLINE-FIRST",
+      "description": "A fully offline retrieval-augmented generation system — documents are chunked, embedded, and indexed into ChromaDB, then retrieved and reasoned over by a locally-run Mistral-7B served through Ollama. No network call ever leaves the machine.",
+      "stack": ["ChromaDB", "Ollama", "Mistral-7B", "Gradio", "Python"],
+      "highlights": [
+        "Zero external API dependency at inference time — retrieval, reasoning, and generation all run on-device.",
+        "Modular OOP engine layer supporting local, cloud, and hybrid inference backends behind a single interface.",
+        "Custom chunking and embedding pipeline tuned for technical, documentation-heavy source material."
+      ],
+      "links": {}
+    },
+    {
+      "index": "02",
+      "title": "Healthcare Resource Predictive Model",
+      "subtitle": "Predictive Allocation Engine",
+      "date": "Feb 2026",
+      "status": "AWARDED",
+      "description": "A machine learning engine that forecasts healthcare resource demand — beds, staff, and supplies — and converts that forecast into concrete allocation recommendations for decision-makers.",
+      "stack": ["Python", "Pandas", "Scikit-learn"],
+      "highlights": [
+        "Won 1st Runner-Up at WHACK Hackathon 4.0.",
+        "Turned raw, noisy demand signals into a structured, actionable allocation output rather than a raw prediction number."
+      ],
+      "links": {}
+    },
+    {
+      "index": "03",
+      "title": "Stoic Philosopher AI",
+      "subtitle": "Fine-Tuned Reasoning Model",
+      "date": "Jan 2025",
+      "status": "FINE-TUNED",
+      "description": "A 1.3B parameter GPT-Neo model fine-tuned with QLoRA to reason and respond in a Stoic philosophical register — built to prove that meaningful fine-tuning doesn't require enterprise-scale hardware.",
+      "stack": ["GPT-Neo 1.3B", "QLoRA", "PyTorch", "Hugging Face"],
+      "highlights": [
+        "Cut memory requirements by roughly 80% versus full fine-tuning using 4-bit quantized LoRA adapters.",
+        "Training loop built and debugged from first principles instead of relying on an off-the-shelf trainer."
+      ],
+      "links": {}
+    },
+    {
+      "index": "04",
+      "title": "Vehicle Number Plate Recognition",
+      "subtitle": "Real-Time Detection Pipeline",
+      "date": "Aug 2025",
+      "status": "REAL-TIME",
+      "description": "A real-time license plate detection and recognition pipeline — OpenCV handles frame capture and plate localization, Tesseract OCR extracts the text, and a Flask backend ties it together into a usable service.",
+      "stack": ["OpenCV", "Tesseract OCR", "Flask", "Python"],
+      "highlights": [
+        "Real-time frame capture and plate localization tuned for live video, not just static images.",
+        "OCR post-processing layer added to clean up noisy, real-world plate reads."
+      ],
+      "links": {}
+    }
+  ],
+
+  "techStack": [
+    { "category": "Core Languages", "icon": "terminal", "items": ["Python", "Java", "C++", "Bash"] },
+    {
+      "category": "AI / ML Infra",
+      "icon": "cpu",
+      "items": ["PyTorch", "Hugging Face", "QLoRA", "ChromaDB", "Ollama", "Gradio", "OpenCV", "Tesseract OCR"]
+    },
+    { "category": "DevOps", "icon": "git-branch", "items": ["Docker", "Git", "Linux", "Flask", "FastAPI", "Kubernetes"] }
+  ],
+
+  "education": [
+    { "degree": "MCA", "institution": "Amity University Rajasthan", "period": "2027", "score": "8.24", "scoreLabel": "CGPA" },
+    { "degree": "BCA", "institution": "Manipal University Jaipur", "period": "2025", "score": "8.25", "scoreLabel": "CGPA" }
+  ]
+}

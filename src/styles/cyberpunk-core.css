@@ -1,0 +1,273 @@
+/*
+ * CYBERPUNK CORE — global layout defaults, CRT overlay, glitch keyframes
+ * ---------------------------------------------------------------
+ * Everything here is either (a) a base element style with no class
+ * needed to opt in, or (b) a keyframe/utility shared by more than one
+ * component. Component-specific styling belongs next to the
+ * component, not in here.
+ */
+
+body {
+  background-color: var(--color-void);
+  color: #e4e4e7;
+}
+
+::selection {
+  background-color: rgba(252, 238, 10, 0.25);
+  color: #fafafa;
+}
+
+/* thin scrollbar, cyan-tinted to match the HUD rather than monochrome */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 240, 255, 0.25);
+  border-radius: 0; /* brutalist — no soft pill on a HUD scrollbar */
+  border: 2px solid var(--color-void);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 240, 255, 0.45);
+}
+
+/* dot-grid texture, cyan-tinted, used as a section background layer */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.text-glow {
+  text-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+}
+
+/* ------------------------------------------------------------------ */
+/* CRT OVERLAY — scanlines + vignette, mounted once via <CyberOverlay> */
+/* ------------------------------------------------------------------ */
+/*
+ * Fixed, pointer-events: none, and promoted to its own compositor
+ * layer via translateZ(0) — it paints once and never triggers a
+ * repaint of the page underneath it, so it's effectively free
+ * whether the page is idle or mid-scroll.
+ */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.crt-overlay__scanlines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.5;
+}
+
+.crt-overlay__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* ------------------------------------------------------------------ */
+/* HUD FRAME PANEL — the clipped-corner shape CyberHUDFrame builds on  */
+/* ------------------------------------------------------------------ */
+/*
+ * Pure clip-path, no SVG asset, no extra request — see CyberHUDFrame.tsx
+ * for why. This class only handles the *shape and stroke*; the
+ * component itself adds the corner brackets, crosshair, and readout
+ * text on top of it.
+ */
+.cyber-hud-frame__panel {
+  --hud-cut: var(--hud-cut-md);
+  --hud-accent: var(--color-cyber-cyan);
+  --hud-accent-2: var(--color-cyber-yellow);
+  position: relative;
+  background: var(--color-panel);
+  clip-path: polygon(
+    var(--hud-cut) 0,
+    100% 0,
+    100% calc(100% - var(--hud-cut)),
+    calc(100% - var(--hud-cut)) 100%,
+    0 100%,
+    0 var(--hud-cut)
+  );
+}
+
+.cyber-hud-frame__panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--hud-accent) 0%, transparent 45%, var(--hud-accent-2) 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.85;
+  transition: opacity var(--duration-base) var(--ease-hud);
+}
+
+.cyber-hud-frame--yellow .cyber-hud-frame__panel {
+  --hud-accent: var(--color-cyber-yellow);
+  --hud-accent-2: var(--color-cyber-cyan);
+}
+
+.cyber-hud-frame--red .cyber-hud-frame__panel {
+  --hud-accent: var(--color-cyber-red);
+  --hud-accent-2: var(--color-cyber-yellow);
+}
+
+/* interactive frames (CyberwareCard, and anything else opting in via
+   the `interactive` prop) glow on hover/focus instead of just sitting
+   there — the stroke opacity goes to full and a soft box-shadow in
+   the frame's own accent color appears around the clipped shape */
+.cyber-hud-frame--interactive .cyber-hud-frame__panel {
+  transition: box-shadow var(--duration-base) var(--ease-hud);
+}
+.cyber-hud-frame--interactive:hover .cyber-hud-frame__panel,
+.cyber-hud-frame--interactive:focus-within .cyber-hud-frame__panel {
+  box-shadow: var(--hud-glow-soft) var(--hud-accent);
+}
+.cyber-hud-frame--interactive:hover .cyber-hud-frame__panel::after,
+.cyber-hud-frame--interactive:focus-within .cyber-hud-frame__panel::after {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* GLITCH KEYFRAMES — shared by GlitchText and useGlitchEffect (Step 2)*/
+/* ------------------------------------------------------------------ */
+/*
+ * Defined now so the visual language is locked in at the architecture
+ * stage; GlitchText.tsx (Step 2) triggers these classes on an
+ * interval and on hover rather than owning its own keyframes.
+ */
+@keyframes glitch-shift-1 {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0, 0); }
+  20% { clip-path: inset(10% 0 60% 0); transform: translate(-2px, 1px); }
+  40% { clip-path: inset(60% 0 5% 0); transform: translate(2px, -1px); }
+  60% { clip-path: inset(30% 0 40% 0); transform: translate(-1px, 0); }
+  80% { clip-path: inset(5% 0 80% 0); transform: translate(1px, 1px); }
+}
+
+@keyframes glitch-shift-2 {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0, 0); }
+  20% { clip-path: inset(70% 0 5% 0); transform: translate(2px, -1px); }
+  40% { clip-path: inset(15% 0 55% 0); transform: translate(-2px, 1px); }
+  60% { clip-path: inset(45% 0 20% 0); transform: translate(1px, 0); }
+  80% { clip-path: inset(85% 0 2% 0); transform: translate(-1px, -1px); }
+}
+
+/* ------------------------------------------------------------------ */
+/* GLITCH TEXT — chromatic-split duplicate layers via attr(data-text)  */
+/* ------------------------------------------------------------------ */
+/*
+ * The base element always renders its real text at full opacity and
+ * never moves — legibility is non-negotiable on a name/header. The
+ * ::before/::after layers duplicate that text via attr(data-text),
+ * sit on top in a second color each, and only become visible (and
+ * start animating) once `.glitch-text--active` is applied by
+ * useGlitchEffect. mix-blend-mode: screen means the two colored
+ * layers add into the base text additively on the dark background,
+ * which is what actually sells the "RGB channel split" look rather
+ * than just looking like two overlapping copies.
+ */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.glitch-text--cyan::before,
+.glitch-text--yellow::before {
+  color: var(--color-cyber-cyan);
+}
+.glitch-text--cyan::after,
+.glitch-text--yellow::after {
+  color: var(--color-cyber-red);
+}
+.glitch-text--red::before {
+  color: var(--color-cyber-yellow);
+}
+.glitch-text--red::after {
+  color: var(--color-cyber-cyan);
+}
+
+/* ambient burst state, applied for ~380ms every few seconds */
+.glitch-text--active::before {
+  opacity: 0.8;
+  transform: translate(-2px, 0);
+  animation: glitch-shift-1 380ms steps(8) infinite;
+}
+.glitch-text--active::after {
+  opacity: 0.8;
+  transform: translate(2px, 0);
+  animation: glitch-shift-2 380ms steps(8) infinite;
+}
+
+/* hover/focus state — faster and further-offset than the ambient
+   burst, so hovering genuinely reads as "more aggressive" rather
+   than just "the same effect, but you're touching it" */
+.glitch-text--intense::before {
+  opacity: 0.95;
+  transform: translate(-3px, 0);
+  animation-duration: 180ms;
+}
+.glitch-text--intense::after {
+  opacity: 0.95;
+  transform: translate(3px, 0);
+  animation-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (pointer: fine) {
+  body {
+    /* Hide default cursor for the custom crosshair */
+    cursor: none;
+  }
+  
+  a, button, .interactive {
+    cursor: none;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

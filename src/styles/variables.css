@@ -1,0 +1,73 @@
+/*
+ * DESIGN TOKENS — Netrunner theme
+ * ---------------------------------------------------------------
+ * Every color, font, and HUD sizing value used anywhere in the app
+ * is declared once here. Nothing downstream should hardcode a hex
+ * value or a font-family string — if a component needs a new shade,
+ * it gets added here first.
+ *
+ * The @theme block is Tailwind v4's CSS-first config: any custom
+ * property declared inside it with a --color- or --font- prefix is
+ * turned automatically into matching utilities (bg-void, text-cyber-cyan,
+ * border-cyber-red, font-display, etc.) with no separate tailwind
+ * config file required.
+ */
+
+@theme inline {
+  /* ---- typography ---- */
+  /* Rajdhani: blocky, geometric, condensed at heavier weights — the
+     brutalist UI face the brief calls for. Used for everything
+     except terminal/data readouts, which stay on Fira Code so the
+     "data-heavy engineer" persona reads through the numbers, not just
+     the color scheme. */
+  --font-sans: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, "SFMono-Regular", monospace;
+
+  /* ---- surfaces ---- */
+  --color-void: #08080a;        /* page background */
+  --color-panel: #101014;       /* card / terminal / panel fill */
+  --color-panel-raised: #17171c;
+  --color-hairline: #232329;    /* default, non-accent borders/dividers */
+
+  /* ---- the three accents ---- */
+  /* Each one carries a fixed meaning across the whole site — don't
+     reach for a color because it "looks good" in isolation:
+       cyan   = idle / interactive / informational
+       yellow = primary action / focus / the signature glitch color
+       red    = danger / alert / status-critical                    */
+  --color-cyber-yellow: #fcee0a;
+  --color-cyber-cyan: #00f0ff;
+  --color-cyber-red: #ff003c;
+
+  /* muted variants, for text/backgrounds that reference an accent
+     without shouting it */
+  --color-cyber-yellow-dim: #7a7405;
+  --color-cyber-cyan-dim: #067077;
+  --color-cyber-red-dim: #7a0018;
+}
+
+/* ---------------------------------------------------------------- */
+/* Non-Tailwind tokens: sizing/timing values shared by components   */
+/* that don't map to a Tailwind utility (clip-path cuts, glow        */
+/* radii, animation timing). Plain :root custom properties, read     */
+/* directly in component CSS or inline styles.                      */
+/* ---------------------------------------------------------------- */
+:root {
+  /* HUD frame corner-cut sizes, three standard scales instead of an
+     arbitrary value per instance */
+  --hud-cut-sm: 10px;
+  --hud-cut-md: 16px;
+  --hud-cut-lg: 26px;
+
+  /* glow intensity, used by box-shadow/text-shadow across hover
+     states so every glow reads as the same "material" */
+  --hud-glow-soft: 0 0 12px;
+  --hud-glow-strong: 0 0 28px;
+
+  /* shared motion timing so hover/glitch transitions feel like one
+     system rather than each component inventing its own easing */
+  --ease-hud: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+}
